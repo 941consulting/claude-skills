@@ -39,12 +39,12 @@ Skills in this repo should be:
 
 1. **Fork the repo** and create a branch
 2. **Create your skill** in `skills/your-skill-name/`
-3. **Include both source and packaged versions:**
+3. **Follow the standard skill structure:**
    ```
    skills/your-skill-name/
-   ├── SKILL.md
-   ├── references/        # If needed
-   └── your-skill-name.skill  # Packaged version
+   ├── SKILL.md              # Required: Core skill definition
+   ├── README.md             # Required: User-facing documentation
+   └── references/           # Optional: Detailed reference files
    ```
 4. **Add an entry** to the skills table in the main README
 5. **Open a PR** with:

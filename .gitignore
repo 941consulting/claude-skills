@@ -1,0 +1,15 @@
+# Packaged skills (build artifacts)
+*.skill
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local

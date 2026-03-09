@@ -16,7 +16,7 @@ When you ask Claude to "perform an SRE audit", this skill guides Claude through 
 ## Installation
 
 1. Build the `.skill` file (see [Building .skill Files](../../README.md#building-skill-files))
-2. In Claude.ai: **Settings → Feature Preview → Skills**
+2. In Claude.ai: **Settings -> Feature Preview -> Skills**
 3. Upload the file
 
 ## Usage

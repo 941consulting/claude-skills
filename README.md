@@ -3,7 +3,7 @@
 Production-ready skills for Claude AI that encode real-world engineering expertise into reusable, composable packages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-1-green.svg)](#available-skills)
+[![Skills](https://img.shields.io/badge/skills-2-green.svg)](#available-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ## What Are Skills?
@@ -20,15 +20,17 @@ Each skill in this collection is:
 | Skill | Description |
 |-------|-------------|
 | [SRE Audit](skills/sre-audit/) | Comprehensive security, performance, cost, and maintainability audits for any codebase |
+| [Prompt Injection Security Audit](skills/security-prompt-injection-audit/) | Audit and fix prompt injection vulnerabilities in LLM-powered applications |
 
 ## Quick Start
 
 ### Installation
 
-1. Download the `.skill` file for the skill you want
-2. In Claude.ai, go to **Settings → Feature Preview → Skills**
-3. Upload the `.skill` file
-4. Start using it by asking Claude to perform the relevant task
+1. Clone the repo or download the skill folder you want
+2. Package it as a `.skill` file (see [Building .skill Files](#building-skill-files))
+3. In Claude.ai, go to **Settings → Feature Preview → Skills**
+4. Upload the `.skill` file
+5. Start using it by asking Claude to perform the relevant task
 
 ### Usage Example
 
@@ -41,11 +43,12 @@ Claude: [Reads the skill, systematically audits security, performance, cost, and
 
 ```
 claude-skills/
-├── skills/                 # Production-ready skills (.skill packages)
-│   └── sre-audit/         # Each skill has source + packaged versions
-├── utilities/              # Helper scripts and tools
-├── docs/                   # Guides and tutorials
-└── CONTRIBUTING.md         # How to contribute new skills
+├── skills/                              # Production-ready skills
+│   ├── sre-audit/                       # SRE audit skill
+│   └── security-prompt-injection-audit/ # LLM prompt injection audit skill
+├── docs/                                # Guides and tutorials
+├── CONTRIBUTING.md                      # How to contribute new skills
+└── LICENSE                              # MIT License
 ```
 
 ## Building .skill Files
@@ -77,13 +80,7 @@ Every skill here represents patterns that:
 
 ## Contributing
 
-Contributions welcome! Whether it's:
-- 🐛 Bug fixes or improvements to existing skills
-- ✨ New skills from your domain expertise
-- 📖 Documentation improvements
-- 💡 Feature requests
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
