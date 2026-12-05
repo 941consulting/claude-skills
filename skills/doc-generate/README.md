@@ -6,6 +6,14 @@ Writes the docs your project is missing. Point Claude at a feature, a module or 
 
 ## Install (30 seconds)
 
+As a Claude Code plugin (also installs the companion skill; commands become `/doc:doc-release` and `/doc:doc-generate`):
+
+```
+/plugin install doc --marketplace 941consulting/claude-skills
+```
+
+Or copy the folders:
+
 ```bash
 git clone --depth 1 https://github.com/941consulting/claude-skills.git /tmp/claude-skills
 cp -R /tmp/claude-skills/skills/doc-generate /tmp/claude-skills/skills/doc-release ~/.claude/skills/

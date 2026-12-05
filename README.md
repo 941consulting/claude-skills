@@ -28,7 +28,37 @@ Each skill in this collection is:
 
 ### Installation
 
-**Claude Code** (all skills, including the ones marked *Claude Code*):
+**Claude Code plugin** (recommended for the *Claude Code* skills; updates automatically):
+
+```
+/plugin install doc --marketplace 941consulting/claude-skills
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add 941consulting/claude-skills
+claude plugin install doc@941consulting
+```
+
+You get `/doc:doc-release` and `/doc:doc-generate`.
+
+**Roll out to your whole organization:** add this to your Claude Code managed settings (or to a repo's `.claude/settings.json` for one team):
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "941consulting": {
+      "source": { "source": "github", "repo": "941consulting/claude-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "doc@941consulting": true
+  }
+}
+```
+
+**Claude Code, copy the folders** (all skills, no plugin):
 
 ```bash
 git clone --depth 1 https://github.com/941consulting/claude-skills.git /tmp/claude-skills
@@ -56,6 +86,7 @@ Claude: [Reads the skill, systematically audits security, performance, cost, and
 
 ```
 claude-skills/
+├── .claude-plugin/marketplace.json      # Claude Code plugin marketplace (plugin: doc)
 ├── skills/                              # Production-ready skills
 │   ├── sre-audit/                       # SRE audit skill
 │   ├── security-prompt-injection-audit/ # LLM prompt injection audit skill
