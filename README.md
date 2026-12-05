@@ -3,7 +3,7 @@
 Production-ready skills for Claude AI that encode real-world engineering expertise into reusable, composable packages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-2-green.svg)](#available-skills)
+[![Skills](https://img.shields.io/badge/skills-4-green.svg)](#available-skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ## What Are Skills?
@@ -21,10 +21,23 @@ Each skill in this collection is:
 |-------|-------------|
 | [SRE Audit](skills/sre-audit/) | Comprehensive security, performance, cost, and maintainability audits for any codebase |
 | [Prompt Injection Security Audit](skills/security-prompt-injection-audit/) | Audit and fix prompt injection vulnerabilities in LLM-powered applications |
+| [Doc Release](skills/doc-release/) | `/doc-release`: before merging, sync every doc with what your branch changed and flag missing docs *(Claude Code)* |
+| [Doc Generate](skills/doc-generate/) | `/doc-generate`: research the code and write the missing tutorials, how-tos, reference and explanations *(Claude Code)* |
 
 ## Quick Start
 
 ### Installation
+
+**Claude Code** (all skills, including the ones marked *Claude Code*):
+
+```bash
+git clone --depth 1 https://github.com/941consulting/claude-skills.git /tmp/claude-skills
+cp -R /tmp/claude-skills/skills/* ~/.claude/skills/
+```
+
+Then type `/` in Claude Code to see them, or just ask for the task. To install only one, copy just that folder.
+
+**Claude.ai** (skills not marked *Claude Code*):
 
 1. Clone the repo or download the skill folder you want
 2. Package it as a `.skill` file (see [Building .skill Files](#building-skill-files))
@@ -45,7 +58,9 @@ Claude: [Reads the skill, systematically audits security, performance, cost, and
 claude-skills/
 ├── skills/                              # Production-ready skills
 │   ├── sre-audit/                       # SRE audit skill
-│   └── security-prompt-injection-audit/ # LLM prompt injection audit skill
+│   ├── security-prompt-injection-audit/ # LLM prompt injection audit skill
+│   ├── doc-release/                     # Release-time docs audit (Claude Code)
+│   └── doc-generate/                    # Diataxis docs writer (Claude Code)
 ├── docs/                                # Guides and tutorials
 ├── CONTRIBUTING.md                      # How to contribute new skills
 └── LICENSE                              # MIT License
