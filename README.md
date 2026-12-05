@@ -49,7 +49,7 @@ You get `/doc:doc-release` and `/doc:doc-generate`.
 {
   "extraKnownMarketplaces": {
     "941consulting": {
-      "source": { "source": "github", "repo": "941consulting/claude-skills" }
+      "source": { "source": "github", "repo": "941consulting/claude-skills", "ref": "v1.0.0" }
     }
   },
   "enabledPlugins": {
@@ -57,6 +57,8 @@ You get `/doc:doc-release` and `/doc:doc-generate`.
   }
 }
 ```
+
+`"ref"` pins everyone to a release tag, so changes on `main` reach nobody until you choose to. To upgrade, point it at a newer tag (see [releases](https://github.com/941consulting/claude-skills/tags)).
 
 If you have `permissions.blockReadsOutsideWorkingDirectories` turned on, also allow the plugin cache, or Claude will refuse to run the bundled scripts (it won't work around your setting):
 
