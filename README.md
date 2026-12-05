@@ -67,8 +67,8 @@ If you have `permissions.blockReadsOutsideWorkingDirectories` turned on, also al
 **Claude Code, copy the folders** (all skills, no plugin):
 
 ```bash
-git clone --depth 1 https://github.com/941consulting/claude-skills.git /tmp/claude-skills
-cp -R /tmp/claude-skills/skills/* ~/.claude/skills/
+d="$(mktemp -d)" && git clone --depth 1 https://github.com/941consulting/claude-skills.git "$d" \
+  && mkdir -p ~/.claude/skills && cp -R "$d"/skills/* ~/.claude/skills/ && rm -rf "$d"
 ```
 
 Then type `/` in Claude Code to see them, or just ask for the task. To install only one, copy just that folder.

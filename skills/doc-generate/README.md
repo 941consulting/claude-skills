@@ -15,8 +15,8 @@ As a Claude Code plugin (also installs the companion skill; commands become `/do
 Or copy the folders:
 
 ```bash
-git clone --depth 1 https://github.com/941consulting/claude-skills.git /tmp/claude-skills
-cp -R /tmp/claude-skills/skills/doc-generate /tmp/claude-skills/skills/doc-release ~/.claude/skills/
+d="$(mktemp -d)" && git clone --depth 1 https://github.com/941consulting/claude-skills.git "$d" \
+  && mkdir -p ~/.claude/skills && cp -R "$d"/skills/doc-generate "$d"/skills/doc-release ~/.claude/skills/ && rm -rf "$d"
 ```
 
 That installs it for all your projects. To share it with your team through one repo instead, copy the folders into that repo's `.claude/skills/` and commit them.

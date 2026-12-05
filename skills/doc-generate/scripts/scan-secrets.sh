@@ -31,8 +31,31 @@ else
   cat >"$tmp"
 fi
 if [ "$mode" = diff ]; then
-  grep '^+' "$tmp" | grep -v '^+++' | sed 's/^+//' >"$tmp.added" || true
-  mv "$tmp.added" "$tmp"
+  added=$(mktemp "${TMPDIR:-/tmp}/doc-scan.XXXXXX") || exit 1
+  if grep -q '^@@ ' "$tmp"; then
+    # Walk hunks by their line counts so file headers (---/+++) are skipped
+    # but an added line whose own text starts with "++" is still scanned.
+    awk '
+      function cnt(spec,   parts) { return (split(spec, parts, ",") > 1) ? parts[2] + 0 : 1 }
+      /^@@ / && !inhunk {
+        match($0, /-[0-9]+(,[0-9]+)?/); old = cnt(substr($0, RSTART + 1, RLENGTH - 1))
+        match($0, /\+[0-9]+(,[0-9]+)?/); new = cnt(substr($0, RSTART + 1, RLENGTH - 1))
+        inhunk = (old > 0 || new > 0); next
+      }
+      inhunk {
+        c = substr($0, 1, 1)
+        if (c == "+") { print substr($0, 2); new-- }
+        else if (c == "-") { old-- }
+        else if (c == " " || $0 == "") { old--; new-- }
+        if (old <= 0 && new <= 0) inhunk = 0
+      }
+    ' "$tmp" >"$added"
+  else
+    # Bare "+line" input without hunk headers: every "+" line is an addition
+    # except a "+++ " file header.
+    grep '^+' "$tmp" | grep -v '^+++ ' | sed 's/^+//' >"$added" || true
+  fi
+  mv "$added" "$tmp"
 fi
 
 # Obvious documentation placeholders pass.

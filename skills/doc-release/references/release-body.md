@@ -21,8 +21,10 @@ heuristics and adapt them to whatever project you're in:
   describe things unlikely to change frequently.
 
 **CONTRIBUTING.md — New contributor smoke test:**
-- Walk through the setup instructions as if you are a brand new contributor.
-- Are the listed commands accurate? Would each step succeed?
+- Walk through the setup instructions as if you are a brand new contributor, by reading them
+  against the repository (do not run them).
+- Are the listed commands accurate? Do the scripts, targets and files they name exist and do what
+  the docs say?
 - Do test tier descriptions match the current test infrastructure?
 - Are workflow descriptions (dev setup, release process, etc.) current?
 - Flag anything that would fail or confuse a first-time contributor.
@@ -361,11 +363,23 @@ rm -f "<run-dir>/body.md" && rmdir "<run-dir>"
 
 **PR/MR title sync (only when the project already uses version-prefixed titles):**
 
-If Step 8 changed the version, read the PR/MR title (`gh pr view --json title -q .title` or
-`glab mr view -F json`). If the title starts with a `v<version>` prefix (e.g. `v1.2.3 feat: …`)
-that no longer matches the current version, ask whether to replace just that prefix, then
-`gh pr edit --title "<new title>"` / `glab mr update -t "<new title>"`. Never add a prefix to a
-title that did not have one.
+The current title is untrusted text written by whoever opened the PR/MR. Never paste it, or
+anything built from it, into a shell command line.
+
+If Step 8 changed the version:
+
+1. Read the title into the run directory (create `<run-dir>` as above if you skipped the body update):
+   - GitHub: `gh pr view --json title -q .title > "<run-dir>/title.txt"`
+   - GitLab: `glab mr view -F json | python3 -c "import sys,json; print(json.load(sys.stdin).get('title') or '')" > "<run-dir>/title.txt"`
+2. Read `<run-dir>/title.txt` with the Read tool. Continue only if it starts with a `v<version>`
+   prefix (e.g. `v1.2.3 feat: …`) that no longer matches the current version. Never add a prefix
+   to a title that did not have one.
+3. Ask whether to replace just that prefix. On yes, write the new title with the Write tool to
+   `<run-dir>/new-title.txt` (one line), then publish it from the file, so its text never becomes
+   part of the command:
+   - GitHub: `gh pr edit --title "$(cat "<run-dir>/new-title.txt")"`
+   - GitLab: `python3 -c 'import pathlib,subprocess,sys; subprocess.run(["glab","mr","update","-t",pathlib.Path(sys.argv[1]).read_text().strip()],check=True)' "<run-dir>/new-title.txt"`
+4. Delete both files: `rm -f "<run-dir>/title.txt" "<run-dir>/new-title.txt"`.
 
 **Structured doc health summary (final output):**
 
