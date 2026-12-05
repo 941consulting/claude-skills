@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "941consulting",
+  "description": "Claude Code plugins from 941 Consulting",
+  "owner": {
+    "name": "941 Consulting",
+    "url": "https://941consulting.com"
+  },
+  "plugins": [
+    {
+      "name": "doc",
+      "description": "Keep docs in sync with code: /doc:doc-release audits a branch's docs before merge, /doc:doc-generate writes missing Diataxis docs. Needs only bash and git.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "category": "development",
+      "keywords": ["documentation", "docs", "diataxis", "release", "changelog"],
+      "skills": [
+        "./skills/doc-release",
+        "./skills/doc-generate"
+      ]
+    }
+  ]
+}
