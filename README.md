@@ -58,6 +58,12 @@ You get `/doc:doc-release` and `/doc:doc-generate`.
 }
 ```
 
+If you have `permissions.blockReadsOutsideWorkingDirectories` turned on, also allow the plugin cache, or Claude will refuse to run the bundled scripts (it won't work around your setting):
+
+```json
+{ "permissions": { "additionalDirectories": ["/Users/<you>/.claude/plugins/cache"] } }
+```
+
 **Claude Code, copy the folders** (all skills, no plugin):
 
 ```bash
